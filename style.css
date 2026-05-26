@@ -1,0 +1,882 @@
+/* ================================================
+   ESTILOS GENERALES Y LAYOUT DE LA PÁGINA
+=============================================== */
+body {
+    margin: 0;
+    padding: 0;
+    background: #fdf2f2;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    color: #4a4a4a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-top: 50px;
+    z-index: 1;
+}
+
+header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: #b58d3d;
+    margin-bottom: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #e06c6c;
+    margin-top: 5px;
+}
+
+/* --- REPRODUCTOR DE MÚSICA FLOTANTE --- */
+.music-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    z-index: 105;
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+/* --- CORAZONES FLOTANTES EN FONDO --- */
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(224, 108, 108, 0.4);
+    animation: float 5s linear infinite;
+    font-size: 1.5rem;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ================================================
+   ESTILOS DE LOS SOBRES 3D
+=============================================== */
+.envelope-wrapper {
+    display: flex;
+    gap: 40px;
+    margin-top: 100px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 5;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    background: #e06c6c;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-10px);
+}
+
+/* Bolsillo frontal del sobre */
+.envelope .pocket {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 90px solid #d45d5d;
+    top: 90px;
+    z-index: 4;
+}
+
+.envelope .pocket::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid #c95252;
+    border-right: 130px solid #c95252;
+    border-bottom: 90px solid transparent;
+    top: -90px;
+    left: -130px;
+}
+
+/* Aleta/solapa superior del sobre */
+.envelope .flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 90px solid #b84a4a;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    transform-origin: top;
+    transition: transform 0.4s ease, z-index 0.2s ease;
+}
+
+.envelope:hover .flap,
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Hoja interna del sobre */
+.envelope .letter {
+    position: absolute;
+    background: #ffffff;
+    width: 220px;
+    height: 140px;
+    left: 20px;
+    top: 20px;
+    z-index: 2;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope .letter .mini-icon {
+    font-size: 2rem;
+}
+
+.envelope:hover .letter,
+.envelope.open .letter {
+    transform: translateY(-80px);
+    z-index: 3;
+}
+
+.envelope .letter-preview {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    z-index: 6;
+}
+
+/* --- COLORES EXTRAS PARA SOBRES 2 Y 3 --- */
+.envelope-2 {
+    background: #b58d3d;
+}
+
+.envelope-2 .pocket {
+    border-bottom-color: #a07a30;
+}
+
+.envelope-2 .pocket::before {
+    border-left-color: #946f29;
+    border-right-color: #946f29;
+}
+
+.envelope-2 .flap {
+    border-top-color: #8a6622;
+}
+
+.envelope-3 {
+    background: #9d3d3d;
+}
+
+.envelope-3 .pocket {
+    border-bottom-color: #853131;
+}
+
+.envelope-3 .pocket::before {
+    border-left-color: #7a2a2a;
+    border-right-color: #7a2a2a;
+}
+
+.envelope-3 .flap {
+    border-top-color: #702424;
+}
+
+
+/* ================================================
+   MODAL GENERAL (Base de todos los modales)
+=============================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 550px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* CONTROL DE SCROLL INTERNO PARA TEXTOS LARGOS */
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Texto de carteles dentro de modales planos (modal 1 y 2) */
+.text-modal {
+    display: flex;
+    flex-direction: column;
+}
+
+.text-modal h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    color: #b58d3d;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.text-modal p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Botón de cierre de modales */
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #aaa;
+    transition: color 0.2s;
+    z-index: 106;
+}
+
+.close:hover {
+    color: #e06c6c;
+}
+
+/* --- ANIMACIÓN GENERAL DE APERTURA DE MODAL --- */
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+
+/* ================================================
+   MODAL 1: CARTA PRINCIPAL EN ESTILO PERGAMINO
+=============================================== */
+
+/* Fondo de pergamino suave (sin imagen de fondo externa) */
+#modal-1 .modal-content {
+    /* Fondo de pergamino suave con micro‑textura */
+    background: #f7f2e6;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(220, 180, 130, 0.1) 1px, transparent 1px),
+        radial-gradient(circle at 70% 60%, rgba(190, 150, 110, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+
+    /* Borde tipo papel antiguo */
+    border: 4px solid #c8a25a;
+    border-style: double;
+    border-radius: 18px;
+
+    /* Sombra para que parezca rollo de carta */
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.15),
+        0 0 100px rgba(181, 141, 61, 0.15) inset;
+
+    /* Paddings y máximos */
+    padding: 35px 25px 30px 25px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+/* Estilo de título de la carta (pergamino) */
+#modal-1 .modal-content h2 {
+    font-family: "Great Vibes", cursive;
+    font-size: 3.2rem;
+    color: #9a6e3a;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Texto de la carta: escritura elegante e inclinada */
+#modal-1 .modal-content p {
+    font-family: "Dancing Script", "Great Vibes", cursive;
+    font-size: 1.25rem;
+    /* un poco más grande para legibilidad */
+    line-height: 1.8;
+    /* mejor espaciado en la carta */
+    color: #222;
+    text-align: justify;
+    font-style: normal;
+    /* la cursiva viene de la fuente */
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.05);
+    /* suaviza el texto */
+}
+
+/* El corazón con venda queda exactamente como ya lo tienes (sin tocar) */
+#modal-1 .corazon-vendado {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+#modal-1 .corazon-base {
+    font-size: 1.4rem;
+    position: absolute;
+    z-index: 1;
+}
+
+#modal-1 .curita-encima {
+    font-size: 0.9rem;
+    position: absolute;
+    z-index: 2;
+    transform: translate(-1.5px, 0) rotate(-18deg);
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.15));
+    opacity: 0.95;
+}
+
+/* Capa decorativa en esquina (opcional) */
+#modal-1 .modal-content::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(181, 141, 61, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Sin tocar el contenedor del gatito */
+#modal-1 .cat-container {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 160px;
+    background: transparent;
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#modal-1 .cat-peek {
+    width: 140px;
+    height: auto;
+    display: block;
+    position: relative;
+    top: 0;
+    animation: catBounce 3.2s infinite ease-in-out;
+}
+
+@keyframes catBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* ================================================
+   MODAL 2: POEMA DE NOCHE
+=============================================== */
+
+/* Fondo degradado de noche para el modal del poema */
+#modal-2 .modal-content {
+    background: linear-gradient(135deg, #070B19 0%, #12182B 50%, #1F1426 100%);
+    position: relative;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Capa de estrellas con parpadeo rápido */
+#modal-2 .modal-content::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    box-shadow:
+        40px 60px rgba(255, 255, 255, 0.8), 280px 80px rgba(255, 255, 255, 0.9),
+        80px 320px rgba(255, 255, 255, 0.7), 340px 290px rgba(255, 255, 255, 0.85),
+        150px 50px rgba(255, 215, 0, 0.7), 250px 150px rgba(255, 255, 255, 0.8);
+    animation: estrellasParpadeoRapido 3s infinite ease-in-out;
+}
+
+/* Capa de estrellas con parpadeo lento (profundidad extra) */
+#modal-2 .modal-content::after {
+    content: "";
+    position: absolute;
+    width: 1.5px;
+    height: 1.5px;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    box-shadow:
+        130px 210px rgba(255, 255, 255, 0.5), 420px 190px rgba(255, 255, 255, 0.4),
+        210px 400px rgba(255, 255, 255, 0.6), 490px 90px rgba(255, 255, 255, 0.5),
+        450px 350px rgba(255, 215, 0, 0.6), 300px 380px rgba(255, 255, 255, 0.5);
+    animation: estrellasParpadeoLento 5s infinite ease-in-out;
+}
+
+/* Animación de parpadeo rápido de estrellas */
+@keyframes estrellasParpadeoRapido {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Animación de parpadeo lento de estrellas */
+@keyframes estrellasParpadeoLento {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    40% {
+        opacity: 0.9;
+    }
+
+    70% {
+        opacity: 0.4;
+    }
+}
+
+/* Estilo del título del poema */
+#modal-2 h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: #F3E5AB;
+    text-shadow: 0 0 12px rgba(243, 229, 171, 0.5);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Estilo del texto del poema */
+#modal-2 .poem {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: #FFFFFF;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    font-style: italic;
+    white-space: pre-line;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 25px;
+}
+
+/* Botón de cerrar con estilo nocturno */
+#modal-2 .close {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#modal-2 .close:hover {
+    color: #F3E5AB;
+}
+
+
+/* ================================================
+   MODAL 3: RECUERDOS (REGALOS Y FOTOS)
+=============================================== */
+
+/* PANTALLA DE REGALOS DE COLORES */
+.gifts-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.gift-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.gift-item:hover {
+    transform: scale(1.1);
+}
+
+.gift-box {
+    font-size: 3.5rem;
+    transition: transform 0.4s ease, filter 0.3s ease;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.gift-item:hover .gift-box {
+    transform: scale(1.2) rotate(15deg);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.gift-red {
+    filter: hue-rotate(0deg) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.gift-blue {
+    filter: hue-rotate(200deg) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.gift-green {
+    filter: hue-rotate(90deg) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.gift-purple {
+    filter: hue-rotate(260deg) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+}
+
+.gift-label {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: #b58d3d;
+    font-weight: 600;
+}
+
+/* PANTALLA DE MEMORIA: FOTO + FRASE ROMÁNTICA */
+.memory-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    animation: fadeInMemory 0.5s ease;
+}
+
+@keyframes fadeInMemory {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#memory-image {
+    width: 90%;
+    max-width: 320px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    animation: popImage 0.5s ease;
+}
+
+@keyframes popImage {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.memory-phrase {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #444;
+    text-align: center;
+    font-style: italic;
+    background: rgba(255, 245, 245, 0.7);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(224, 108, 108, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    max-width: 340px;
+    animation: fadeInPhrase 0.4s ease 0.1s backwards;
+}
+
+@keyframes fadeInPhrase {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-btn {
+    background: linear-gradient(135deg, #e06c6c, #b84a4a);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(224, 108, 108, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(224, 108, 108, 0.45);
+}
+
+.gallery-modal .modal-content {
+    background: linear-gradient(135deg, #fffafb 0%, #ffffff 60%, #fffef5 100%);
+    border: 1px solid rgba(181, 141, 61, 0.25);
+    box-shadow: 0 15px 45px rgba(181, 141, 61, 0.18);
+    text-align: center;
+}
+
+.gallery-modal h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: #b58d3d;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(181, 141, 61, 0.35);
+}
+
+
+/* ================================================
+   TUTORIAL: INDICADOR DE MÚSICA AL CARGAR
+=============================================== */
+.audio-tutorial {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.tutorial-highlight {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #e06c6c;
+    box-shadow: 0 0 15px rgba(224, 108, 108, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 10000;
+    animation: pulseGlow 2s infinite ease-in-out;
+    cursor: pointer;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(224, 108, 108, 0.8);
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(224, 108, 108, 0.95);
+    }
+}
+
+.tutorial-highlight .hand-pointer {
+    font-size: 2.2rem;
+    transform: rotate(-20deg);
+    animation: wiggle 2s infinite ease-in-out;
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(-20deg);
+    }
+
+    25% {
+        transform: rotate(-15deg);
+    }
+
+    50% {
+        transform: rotate(-25deg);
+    }
+
+    75% {
+        transform: rotate(-18deg);
+    }
+}
+
+.tutorial-text {
+    position: absolute;
+    top: 80px;
+    right: 30px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'Segoe UI', sans-serif;
+    z-index: 10000;
+}
+
+
+/* ================================================
+   PERSONALIZACIÓN DE SCROLLBARS INTERNAS
+=============================================== */
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Scrollbar sutil para el modal de la carta */
+#modal-1 .modal-content::-webkit-scrollbar-thumb {
+    background: rgba(181, 141, 61, 0.3);
+    border-radius: 10px;
+}
+
+/* Scrollbar dorada/nocturna para el poema */
+#modal-2 .modal-content::-webkit-scrollbar-thumb {
+    background: rgba(243, 229, 171, 0.35);
+    border-radius: 10px;
+}
+
+/* --- EFECTO CORAZÓN CON VENDAS REALISTA --- */
+.corazon-vendado {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+.corazon-base {
+    font-size: 1.35rem;
+    position: absolute;
+    z-index: 1;
+}
+
+.curita-encima {
+    font-size: 0.95rem;
+    /* Un poco más pequeña para que encaje bien */
+    position: absolute;
+    z-index: 2;
+    /* Centramos la curita, la rotamos y la movemos ligeramente a la izquierda */
+    transform: translate(-1px, 0px) rotate(-15deg);
+    /* Le da una sombra muy suave para que resalte sobre el rojo */
+    filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.15));
+    opacity: 0.95;
+}
+
+/*
+.text-modal p {
+    font-family: "Dancing Script", "Great Vibes", cursive;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #333;
+    text-align: justify;
+    font-style: normal;
+    /* Dancing Script ya es cursiva */

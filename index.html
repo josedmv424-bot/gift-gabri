@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Gabri!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- REPRODUCTOR DE MÚSICA FLOTANTE -->
+    <div class="music-player" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <audio id="bg-music" src="at_my_worst.mp3" loop></audio>
+    </div>
+
+    <!-- CONTENEDOR DE CORAZONES FLOTANTES -->
+    <div id="heart-container"></div>
+
+    <header>
+        <h1>¡Feliz Cumpleaños, Mi Cielo!</h1>
+        <p>✨ Toca un sobre para descubrir la sorpresa ✨</p>
+    </header>
+
+    <!-- WRAPPER DE LOS SOBRES 3D -->
+    <div class="envelope-wrapper">
+        <!-- Sobre 1: Carta -->
+        <div class="envelope envelope-1" onclick="openLetter(1)">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="letter">
+                <span class="mini-icon">❤️</span>
+            </div>
+            <div class="letter-preview">CARTA PARA TI ❤️</div>
+        </div>
+
+        <!-- Sobre 2: Poema -->
+        <div class="envelope envelope-2" onclick="openLetter(2)">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="letter">
+                <span class="mini-icon">✨</span>
+            </div>
+            <div class="letter-preview">UN POEMA ✨</div>
+        </div>
+
+        <!-- Sobre 3: Regalos -->
+        <div class="envelope envelope-3" onclick="openLetter(3)">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="letter">
+                <span class="mini-icon">🎁</span>
+            </div>
+            <div class="letter-preview">Regalos 🎁</div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: CARTA PRINCIPAL -->
+    <div id="modal-1" class="modal">
+        <div class="modal-content text-modal">
+            <!-- El gatito se movió aquí para que quede fijo detrás y no sufra por el scroll -->
+            <div class="cat-container">
+                <img src="images/gatito.png" alt="Gatito Tierno" class="cat-peek">
+            </div>
+
+
+            <span class="close" onclick="closeModal(1)">&times;</span>
+            <h2>For you...</h2>
+            <p>Dicen que para el universo un año e incluso más no es absolutamente nada, y que mirar al cielo y
+                contemplar las estrellas es mirar el pasado sin asombro. Pero para nosotros, los que medimos la vida con
+                el pulso del corazón, el tiempo no es un espectador indiferente; es más bien un tratado para subsistir a
+                través de pequeños y grandes momentos invaluables. Para el ser humano, un año se siente como una pequeña
+                eternidad en la que disponemos de nuestro tiempo inmortal intentando descifrar lo que hay detrás de un
+                viaje hecho de esperas e incertidumbres. ¿tan sólo imagina lo tan insignificante que somos en tamaño?...
+                Y aún así una virtud para muchos todo ese vasto conocimiento .
+
+                <br>
+                <br>
+
+                Hace poco entre las páginas de un libro de Keats, me topé con el concepto de la "capacidad negativa":
+                esa extraña y hermosa virtud de los seres humanos de habitar la incertidumbre y el misterio sin
+                desesperar por encontrar respuestas inmediatas. Hoy, en la distancia, entiendo mejor que nunca esos
+                enredos de lirismos dolientes. He aprendido a habitar el silencio, a abrazar la duda y a entender que el
+                misterio también es una forma de resguardo.
+
+                <br>
+                <br>
+
+                Sin embargo, frente a toda la incertidumbre del cosmos, hay una verdad física y tangible que nos
+                sostiene: lo que unos científicos que olvidé los nombres denominaron como "entrelazamiento cuántico".
+                Esa fascinante realidad donde dos partículas, una vez unidas, permanecen conectadas sin importar los
+                años luz de distancia que las separen; lo que le ocurre a una, resuena de inmediato en la otra (y es tan
+                real como nosotros).
+
+                <br>
+                <br>
+
+                Hoy cumples un año más de vida. Un ciclo que celebras lejos, en otro país, pero que resuena con una
+                fuerza inmensa aquí, donde muchos te recuerdan y también adoran.
+
+                <br>
+                <br>
+
+                Dicen que el futuro es incierto, que el mañana es un mapa sin dibujar, pero entre tantas variables, yo
+                tengo una sola certeza absoluta: el hilo tejido por Dios que nos unió no se corta fácilmente. No importa
+                la distancia ni el trastorno de horarios; mi pensamiento y mi cariño siguen entrelazados al tuyo, fijos
+                en el mismo punto del mapa y al que sentí que pertenecí para siempre.
+                ​Feliz cumpleaños mi cielo. Que Diosito siempre te cuide<span class="corazon-vendado">
+                    <span class="corazon-base">❤️</span>
+                    <span class="curita-encima">🩹</span>
+                </span>.
+            </p>
+        </div>
+    </div>
+
+    <!-- MODAL 2: POEMA DE NOCHE -->
+    <div id="modal-2" class="modal">
+        <div class="modal-content text-modal">
+            <span class="close" onclick="closeModal(2)">&times;</span>
+            <h2>Un Poema Especial</h2>
+            <p class="poem">El canto en estrellas del infinito hace magia melódica para los mortales,
+                tan prosaicas como baladas de piano que resuenan en el silencio.
+                Con lo simbólico que representa para algunos-
+                El cielo, los astros, la luz nocturna, el viento y la elegancia lunar-
+                Yo te dedico, con el permiso de esta noche,
+                Un instante de paz absoluta que te dure siempre.
+
+                Que la brisa ligera se lleve cualquier prisa;
+                Que el brillo del cielo disipe las tormentas de la mente y recuerdes, bajo este mismo firmamento: mi
+                vida y los colores de una magia que se regocija en los años,
+                Como fuegos fatuos de diversas formas y tamaños
+                Y se disgregan en ese universo tus anhelos eternos.
+
+                ​Porque por cada copa de vino del amor creciente, lleves a tu boca el vivo amanecer que hoy ostento.
+                Que celebres tu vida y que, a pesar de la distancia, Siempre hay un refugio de calma esperando por ti.
+                No importa cuán lejos parezca el tiempo,
+                Mis días se visten de una paciencia infinita, Custodiando el lugar al que perteneces.
+                ​Cierra tus ojos, respira hondo y exhala,
+                Que la tranquilidad te envuelve y el universo te acompaña en silencio...
+
+                ​Porque ni la arrogante noche se jacta de contener tus desvelos,
+                Ni más que mis propias manos cuando te imagino abrazarme.</p>
+        </div>
+    </div>
+
+    <!-- MODAL 3: RECUERDOS Y GALERÍA -->
+    <div id="modal-3" class="modal gallery-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal(3)">&times;</span>
+            <h2>¡Elige una sorpresa!</h2>
+
+            <!-- Paso 1: 4 regalos de colores -->
+            <div id="gifts-screen" class="gifts-screen">
+                <div class="gift-item" data-index="1">
+                    <div class="gift-box gift-red">🎁</div>
+                    <span class="gift-label">Sorpresa 1</span>
+                </div>
+                <div class="gift-item" data-index="2">
+                    <div class="gift-box gift-blue">🎁</div>
+                    <span class="gift-label">Sorpresa 2</span>
+                </div>
+                <div class="gift-item" data-index="3">
+                    <div class="gift-box gift-green">🎁</div>
+                    <span class="gift-label">Sorpresa 3</span>
+                </div>
+                <div class="gift-item" data-index="4">
+                    <div class="gift-box gift-purple">🎁</div>
+                    <span class="gift-label">Sorpresa 4</span>
+                </div>
+            </div>
+
+            <!-- Paso 2: Foto + frase (oculto al inicio) -->
+            <div id="memory-screen" class="memory-screen" style="display: none;">
+                <img id="memory-image" src="" alt="Recuerdo">
+                <p id="memory-phrase" class="memory-phrase"></p>
+                <button class="back-btn" onclick="showGiftsScreen()">Volver a los regalos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL DE BIENVENIDA / INDICADOR DE MÚSICA -->
+    <div id="audio-tutorial" class="audio-tutorial">
+        <div class="tutorial-highlight">
+            <span class="hand-pointer">👉</span>
+        </div>
+        <p class="tutorial-text">Toca aquí para activar la música...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
